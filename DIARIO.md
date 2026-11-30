@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 30/11/2026 — Claude (Drive B2)
+- Regra de arquivos pesados no Drive (Backblaze B2) registrada no `AGENTS.md`. Nenhuma mudança de código.
+
+
 ### 30/11/2026 — Claude
 - Criado este diário e as regras de continuidade para todas as contas e IAs. Nenhuma mudança no código.
 
