@@ -1,0 +1,77 @@
+# DIÁRIO DO PROJETO — refugioFerradura
+
+Repositório: `andymodels/refugioFerradura`
+
+> **Regra para qualquer IA (Claude, Codex, outra conta):**
+> 1. Antes de começar, leia este diário inteiro e o `CLAUDE.md` / `AGENTS.md`, se existirem.
+> 2. Ao terminar cada etapa, acrescente uma entrada no topo do "Registro" (a mais nova em cima): o que foi feito, o que foi corrigido e o que ficou pendente.
+> 3. Atualize o bloco "Onde paramos" sempre que o estado do projeto mudar.
+> 4. Imagens e vídeos pesados vão para o Backblaze B2, nunca para o GitHub.
+> 5. Nunca escreva senhas, tokens ou chaves aqui.
+
+## Onde paramos (estado atual)
+
+- **Diário criado em:** 30/11/2026. O histórico abaixo foi montado a partir dos commits do GitHub. A próxima IA que trabalhar aqui deve completar este bloco depois de ler o código.
+- **Última mudança:** 2026-11-18: skill refugio_post: nome da pasta = @ do parceiro; Reels com varios videos brutos sao montados por mim
+- **Em andamento / pendente:** a preencher na próxima sessão.
+
+## Registro (mais recente em cima)
+
+### 30/11/2026 — Claude
+- Criado este diário e as regras de continuidade para todas as contas e IAs. Nenhuma mudança no código.
+
+### 18/11/2026
+- skill refugio_post: nome da pasta = @ do parceiro; Reels com varios videos brutos sao montados por mim
+
+### 16/11/2026
+- Carrossel: itens criados em paralelo e espera maior para video; retentativa em 5 min; reserva da fila (manha) no GitHub
+- Materia aceita varias midias por secao; publicar.mjs --post-id; render: capa sem midia, @ por slide
+
+### 15/11/2026
+- skill refugio_post: reorganizada com todas as regras (formato x blog, 07h, agora, capa foto, @, midia de criadores)
+- Reels e Stories nao entram no blog; rota /cancelar da fila
+- Fila: /list mostra lastError e proxima tentativa (diagnostico)
+- Horario padrao dos posts: 07h de Brasilia (cron da Vercel 10h UTC); render: posicao topo
+- skill refugio_post: midia de criadores ja autorizada pelo usuario, manter credito do @
+- Fila do Instagram: Story (publicar e agendar, sem mudar o banco); publicar.mjs --story
+- Rota /reagendar da fila do Instagram (chave do servidor)
+- Cron diario da Vercel (19h Brasilia) para publicar a fila do Instagram; /tick exige CRON_SECRET
+- skill refugio_post: marcar @ do parceiro no blog; modo --reel
+- Rota set-post-cover: trocar a capa de uma materia por foto do B2
+- skill refugio_post: capa do blog sempre foto (nunca video)
+- skill refugio_post: opcao --so-blog
+- skill refugio_post: ordem obrigatoria blog primeiro, pesquisa completa, script recusa sem materia
+- skill refugio_post: pedir conexao GitHub/Vercel antes de qualquer deploy
+- create-draft-post aceita foto/video por secao e capa natural; publicar.mjs: blog primeiro, Instagram agendado
+- Carrossel do Instagram aceita foto e video misturados; rota de envio de midia do Mac; skill refugio_post
+
+### 04/11/2026
+- Motor semanal: constantes centralizadas no config, prazo por dia, gitignore de output e .serena
+- Motor semanal: avaliacao em grupos sem queimar fotos, rodizio, curadoria com nota de capa, travas de teste
+- Desliga todos os agendamentos do GitHub (#16)
+- Levantamento global de mídia dos parceiros (diagnóstico, só leitura) (#15)
+
+### 03/11/2026
+- Roteiro da producao diaria: passo 0 de acesso ao GitHub (add_repo primeiro) e plano B pelo gh (#14)
+- Produção diária na nuvem: estado, ciclo de parceiros e roteiro (#13)
+- Reel na fila e legenda sem "link na bio" (#12)
+- Post de foto unica na fila e modo detalhe do diagnostico (legendas atuais do parceiro) (#11)
+- Workflow manual para enfileirar um post (teste de ponta a ponta) (#10)
+- Diagnóstico: testar business_discovery com token de login do Facebook (#9)
+- Fila do Instagram: relógio externo, revisor, aviso de fila baixa e um só tipo de agendamento (#8)
+
+### 24/10/2026
+- Producao semanal: destaque de um parceiro por dia, capa com foto real e curadoria dos slides
+
+### 05/10/2026
+- Rotina semanal: comando unico (producao + resumo)
+
+### 03/10/2026
+- Semana: tenta outras pautas quando uma falha; presenca recente lida do perfil; resumo da fila para a Rotina
+- Semana: baixa foto que ja esta no B2; nome da pauta sem repeticao
+- Semana: titulos neutros, foto sem data so como contexto, capa lateral corrigida
+- Acervo de fundos inclui fotos dentro das materias e quadros de video; correcoes do comando semanal
+- Comando de producao semanal (simulacao por padrao), rodizio de parceiros, rota de candidatos e materia em rascunho
+- Midia: faixas de idade do post (ate 30, 31-60, acima de 60) em vez de corte unico
+- Midia: texto sobre a imagem deixa de reprovar sozinho; avaliador recebe a data do post e guarda a chamada; posts recentes sobem no ranking
+- Fila: pauta e parceiros; nuvem libera a materia, confirma a URL publica e so entao publica o Instagram; agendamento antigo ignora materias da fila
