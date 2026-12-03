@@ -1,7 +1,17 @@
+# CONTAS DESTE PROJETO. CONFERIR ANTES DE COMMIT, PUSH, MERGE OU DEPLOY
+
+- **Conta do GitHub:** `andymodels` (antes de trabalhar: `gh auth switch --user andymodels`). Repositório: `andymodels/refugioFerradura`, branch principal `main`.
+- **Nome e e-mail dos commits:** `andymodels` / `270464371+andymodels@users.noreply.github.com` (configurados nesta pasta).
+- **Hospedagem:** Vercel + Render (pelos arquivos de configuração do repositório), conta/equipe: [João confirmar]
+- **Plano Hobby:** a hospedagem bloqueia deploy de commit com autor diferente.
+- **Antes de qualquer commit, push, merge ou deploy:** conferir `git config user.email` e `git remote -v` contra esta tabela e a conta aberta no painel da hospedagem. Se algo não bater, PARAR e perguntar ao João. Nunca usar a conta que estiver ativa por padrão no Mac.
+- **Editar só o AGENTS.md** (o CLAUDE.md é só apontador). Toda mudança feita por qualquer IA exige uma entrada nova no `DIARIO.md`.
+
+---
+
 # Instruções para qualquer IA (Codex, Claude, outras)
 
 1. Leia `DIARIO.md` primeiro: ele diz onde o projeto parou.
-2. Se existir `CLAUDE.md`, leia também: vale para todas as IAs.
 3. Ao terminar cada etapa, registre no `DIARIO.md` o que foi feito, o que foi corrigido e o que ficou pendente, e atualize "Onde paramos".
 4. Imagens e vídeos pesados vão para o Backblaze B2, nunca para o GitHub.
 5. Nunca escreva senhas, tokens ou chaves em arquivos do repositório nem no chat.
@@ -16,3 +26,9 @@
 ## Skills do João (online, para qualquer conta ou IA)
 
 - As skills (bandcamp, oldplay-lyric-video, campanha-de-moda, barezy-still, barezy-flatlay, checar-instagram-parceiros) ficam no GitHub em `andymodels/B2DRIVE`, pasta `.claude/skills/`. Se o trabalho pedir uma delas, adicione esse repositório à sessão (add_repo), leia o `SKILL.md` e siga. Não precisa baixar nem enviar arquivos.
+
+# Instruções do projeto
+
+> **ANTES DE TUDO:** leia `DIARIO.md` (onde o projeto parou). Ao terminar cada etapa, registre nele o que foi feito e atualize "Onde paramos". Vale para qualquer conta do Claude ou do Codex.
+
+Leia também o `AGENTS.md`.
