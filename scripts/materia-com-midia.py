@@ -9,7 +9,13 @@ AUTH = {"Authorization": "Bearer " + os.environ["CRON_SECRET"], "Content-Type": 
 
 def chamar(caminho, corpo=None):
     dados = json.dumps(corpo).encode() if corpo is not None else None
-    recache, feitos = {}, {}
+    req = urllib.request.Request(BASE + caminho, data=dados, headers=AUTH)
+    with urllib.request.urlopen(req, timeout=280) as r:
+        return json.load(r)
+
+p = json.loads(os.environ["PAYLOAD"])
+handle = p.pop("handle", "")
+cache, feitos = {}, {}
 
 def posts_de(h):
     if h not in cache:
