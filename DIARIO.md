@@ -17,6 +17,11 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Matérias de fim de ano e Café com Foto publicadas
+- Publicadas no blog: id 218 (Fim de ano na Rota) e 219 (Café com Foto). Fontes: posts dos parceiros lidos em 24/12. Mídia de vários parceiros via materia-com-midia.yml (refs perfil:CODIGO#N).
+- Instagram das duas NÃO foi postado: o blog não posta sozinho (botão no painel) e a arte com as três marcas ainda não está pronta.
+- Pendente: matéria antiga do Café com Foto (02/08) cita nota e avaliações do Google, fora da regra atual.
+
 ### 24/12/2026 · Matéria com fotos e vídeos pela nuvem
 - Novo workflow materia-com-midia.yml (+ scripts/materia-com-midia.py): guarda mídia do parceiro no B2 e cria rascunho. diag-instagram (detalhe=1) passou a trazer itens do carrossel.
 - Matéria do Buena Villa Steak House criada como rascunho (publicação depende do João; parceiro ainda consta como "Encontrado", sem autorização registrada).
