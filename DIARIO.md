@@ -17,6 +17,12 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 — Claude
+- Análise dos posts automáticos: pararam porque a fila ficou vazia e não há tarefa que produza conteúdo (último post em 20/11). Agendamentos do GitHub seguem desligados desde 04/11, inclusive a renovação do token do Instagram (última em 01/11, vence por volta de 31/12: pendente).
+- `enfileirar-manual.yml` agora aceita `foto_origem` (foto do CDN do Instagram), além de vídeo.
+- Teste autorizado pelo João: 1 post no feed (foto da fraldinha do @sabordarota).
+- Pendente: o @ cadastrado do Colher de Pau mostra um restaurante de Vila Velha; o correto fica em Buenos Aires, Guarapari.
+
 ### 30/11/2026 — Claude (Drive B2)
 - Regra de arquivos pesados no Drive (Backblaze B2) registrada no `AGENTS.md`. Nenhuma mudança de código.
 
