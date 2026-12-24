@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Matéria com fotos e vídeos pela nuvem
+- Novo workflow materia-com-midia.yml (+ scripts/materia-com-midia.py): guarda mídia do parceiro no B2 e cria rascunho. diag-instagram (detalhe=1) passou a trazer itens do carrossel.
+- Matéria do Buena Villa Steak House criada como rascunho (publicação depende do João; parceiro ainda consta como "Encontrado", sem autorização registrada).
+
 ### 24/12/2026 · Marca nos posts
 - Skill Posts da Rota: todo post leva logo do Refúgio (topo esquerdo), @refugioferradura (topo direito) e @ do parceiro em destaque (rodapé, centro).
 - Pendente: montar essa arte na nuvem (foto_origem hoje publica a foto sem marca).

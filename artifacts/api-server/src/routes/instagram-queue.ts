@@ -307,7 +307,7 @@ cronRouter.get("/diag-instagram", async (req, res): Promise<void> => {
     const disc: any[] = [];
     for (const h of handles.slice(0, 5)) {
       if (!/^[A-Za-z0-9._]{1,30}$/.test(h)) continue;
-      const r = await fb(`/${fbId}`, { fields: `business_discovery.username(${h}){username,followers_count,media_count,media.limit(${req.query.detalhe === "1" ? 12 : 5}){id,caption,media_type,media_url,thumbnail_url,permalink,timestamp}}` });
+      const r = await fb(`/${fbId}`, { fields: `business_discovery.username(${h}){username,followers_count,media_count,media.limit(${req.query.detalhe === "1" ? 12 : 5}){id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url}}}` });
       const bd = r.dados?.business_discovery;
       const media: any[] = Array.isArray(bd?.media?.data) ? bd.media.data : [];
       disc.push({
@@ -318,7 +318,7 @@ cronRouter.get("/diag-instagram", async (req, res): Promise<void> => {
         tipos: media.reduce((a: Record<string, number>, m) => ((a[m.media_type] = (a[m.media_type] || 0) + 1), a), {}),
         maisRecente: media[0]?.timestamp ?? null,
         // Com ?detalhe=1: os posts PÚBLICOS do parceiro (legenda, data, link, tipo, URL da foto) para a produção ler novidades.
-        ...(req.query.detalhe === "1" ? { postsDetalhe: media.map((m) => ({ tipo: m.media_type, quando: m.timestamp, permalink: m.permalink, imagem: m.media_url ?? null, miniatura: m.thumbnail_url ?? null, legenda: String(m.caption || "").slice(0, 900) })) } : {}),
+        ...(req.query.detalhe === "1" ? { postsDetalhe: media.map((m) => ({ tipo: m.media_type, quando: m.timestamp, permalink: m.permalink, imagem: m.media_url ?? null, filhos: (m.children?.data || []).map((c: any) => ({ tipo: c.media_type, url: c.media_url ?? null })), miniatura: m.thumbnail_url ?? null, legenda: String(m.caption || "").slice(0, 900) })) } : {}),
       });
     }
     facebook.businessDiscovery = disc;
