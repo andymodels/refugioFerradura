@@ -17,8 +17,11 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 — Claude (skill)
+- Criada a skill `.claude/skills/posts-rota-da-ferradura/` (substitui `docs/padrao-diario.md`). Ajustar aos poucos, sempre ali.
+
 ### 24/12/2026 — Claude (padrão diário)
-- João definiu o padrão: 1 parceiro por dia, matéria nova no blog, 1 post no feed e 1 Story. Regras em `docs/padrao-diario.md`. Nada agendado ainda.
+- João definiu o padrão: 1 parceiro por dia, matéria nova no blog, 1 post no feed e 1 Story. Regras na skill `posts-rota-da-ferradura`. Nada agendado ainda.
 - Rascunho de texto do Buena Villa Steak House enviado para aprovação (casa nova; cadastro ainda aponta @buenavillabistro).
 
 ### 24/12/2026 — Claude (lista de parceiros)
