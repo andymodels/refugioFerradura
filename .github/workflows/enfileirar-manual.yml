@@ -64,7 +64,19 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           ORIGEM="$VIDEO_ORIGEM"; TIPO=video
-          if [ -z "$ORIGEM" ]; then ORIGEM="$FOTO_ORIGEM"; TIPO=image; fi
+          # Foto: o arquivar-midia converte para WebP e a fila exige JPEG. Por isso o JPEG
+          # original do CDN é enviado direto ao B2 pelo link temporário do /upload-midia.
+          if [ -z "$ORIGEM" ] && [ -n "$FOTO_ORIGEM" ]; then
+            [[ "$FOTO_ORIGEM" =~ ^https://[a-z0-9.-]+\.(cdninstagram\.com|fbcdn\.net)/ ]] || { echo "foto_origem fora do CDN do Instagram"; exit 1; }
+            curl --fail --silent --show-error --max-time 60 -o foto.jpg "$FOTO_ORIGEM"
+            [ "$(file -b --mime-type foto.jpg)" = "image/jpeg" ] || { echo "a foto não é JPEG"; exit 1; }
+            curl --fail --silent --show-error --max-time 60 -o up.json -X POST \
+              -H "Authorization: Bearer ${CRON_SECRET}" -H "Content-Type: application/json" \
+              --data '{"contentType":"image/jpeg"}' https://refugioferradura.com.br/api/cron/instagram-queue/upload-midia
+            curl --fail --silent --show-error --max-time 120 -X PUT -H "Content-Type: image/jpeg" \
+              --data-binary @foto.jpg "$(jq -r .uploadUrl up.json)"
+            IMAGENS="$(jq -r .url up.json)"
+          fi
           if [ -n "$ORIGEM" ]; then
             jq -n --arg url "$ORIGEM" --arg tipo "$TIPO" --arg nome "$NOME_PARCEIRO" '{url:$url,tipo:$tipo,nome:$nome}' > arq.json
             codeA=$(curl --silent --max-time 280 -o respA.json -w "%{http_code}" -X POST \
