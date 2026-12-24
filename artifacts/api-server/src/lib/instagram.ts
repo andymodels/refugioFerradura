@@ -5,6 +5,7 @@ import { logger } from "./logger";
 import { extractInstagramHandle } from "./partner-extraction";
 import { makeInstagramSafeImage } from "./media-library";
 import { getInstagramToken } from "./instagram-token";
+import { comFecho } from "./instagram-fecho";
 import { aplicarMarca, marcarEConvidar, parceiroDoConteudo } from "./instagram-marca";
 
 const GRAPH_API_VERSION = "v21.0";
@@ -240,7 +241,7 @@ export async function publishPostToInstagram(post: Post): Promise<InstagramPubli
     const safeImageUrl = await makeInstagramSafeImage(source.url, post.id);
     containerUrl.searchParams.set("image_url", await aplicarMarca(safeImageUrl, "feed", parceiro));
   }
-  containerUrl.searchParams.set("caption", caption);
+  containerUrl.searchParams.set("caption", comFecho(caption));
   containerUrl.searchParams.set("access_token", accessToken);
 
   const containerRes = await fetch(containerUrl, { method: "POST" });
@@ -328,7 +329,7 @@ export async function publishCarouselToInstagram(imageUrls: string[], caption: s
   containerUrl.searchParams.set("media_type", "CAROUSEL");
   marcarEConvidar(containerUrl, parceiro, { convidar: true });
   containerUrl.searchParams.set("children", children.join(","));
-  containerUrl.searchParams.set("caption", caption.slice(0, 2200));
+  containerUrl.searchParams.set("caption", comFecho(caption));
   containerUrl.searchParams.set("access_token", accessToken);
   const containerRes = await fetch(containerUrl, { method: "POST" });
   const containerData: any = await containerRes.json();
@@ -364,7 +365,7 @@ export async function publishSinglePhotoToInstagram(imageUrl: string, caption: s
   const containerUrl = new URL(`https://graph.instagram.com/${GRAPH_API_VERSION}/${igUserId}/media`);
   containerUrl.searchParams.set("image_url", imageUrl);
   marcarEConvidar(containerUrl, parceiro, { marcar: true, convidar: true, posicao: true });
-  containerUrl.searchParams.set("caption", caption.slice(0, 2200));
+  containerUrl.searchParams.set("caption", comFecho(caption));
   containerUrl.searchParams.set("access_token", accessToken);
   const containerRes = await fetch(containerUrl, { method: "POST" });
   const containerData: any = await containerRes.json();
@@ -402,7 +403,7 @@ export async function publishReelToInstagram(videoUrl: string, caption: string, 
   containerUrl.searchParams.set("video_url", videoUrl);
   containerUrl.searchParams.set("share_to_feed", "true");
   marcarEConvidar(containerUrl, parceiro, { marcar: true, convidar: true });
-  containerUrl.searchParams.set("caption", caption.slice(0, 2200));
+  containerUrl.searchParams.set("caption", comFecho(caption));
   containerUrl.searchParams.set("access_token", accessToken);
   const containerRes = await fetch(containerUrl, { method: "POST" });
   const containerData: any = await containerRes.json();
@@ -508,10 +509,10 @@ export async function publishPartnerContentToInstagram(
   } else if (isVideo) {
     containerUrl.searchParams.set("media_type", "REELS");
     containerUrl.searchParams.set("video_url", mediaUrlToUse);
-    if (caption) containerUrl.searchParams.set("caption", caption);
+    if (caption) containerUrl.searchParams.set("caption", comFecho(caption));
   } else {
     containerUrl.searchParams.set("image_url", mediaUrlToUse);
-    if (caption) containerUrl.searchParams.set("caption", caption);
+    if (caption) containerUrl.searchParams.set("caption", comFecho(caption));
   }
   const story = item.tipoConteudo === "story";
   const arte = await aplicarMarca(mediaUrlToUse, story || isVideo ? "vertical" : "feed", handle ?? null);

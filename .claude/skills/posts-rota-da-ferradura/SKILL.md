@@ -50,6 +50,13 @@ Ler este arquivo inteiro, o `DIARIO.md`, o `AGENTS.md`, `docs/parceiros.md` e `d
 
 **No código (24/12/2026):** a publicação (fila e botão do painel) já aplica as três marcas, marca o parceiro e convida como colaborador. Na legenda, o único @ além do nosso deve ser o do parceiro (com mais de um, sai sem parceiro). Arte que já vem pronta com as marcas: pauta começando com "arte-pronta". Antes de um formato novo, ensaiar sem publicar: Actions "Ensaio da arte do post".
 
+## Fecho da legenda (todas)
+Toda legenda termina levando a pessoa para o site (o código acrescenta sozinho; ao mostrar o texto para aprovação, mostrar já com o fecho):
+
+🌿 No site tem o guia completo da Rota: busque por restaurante, café, passeio ou hospedagem.
+👉 Acesse refugioferradura.com.br
+📌 Salve este post e compartilhe com quem vai com você.
+
 ## Aprovação
 Por enquanto, mostrar texto e foto ao João e esperar o sim antes de publicar.
 

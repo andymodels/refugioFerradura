@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Fecho das legendas e ensaio aprovado
+- Toda legenda publicada pelo sistema termina chamando para refugioferradura.com.br (salvar e compartilhar).
+- Ensaio sem publicar: a Meta aceitou a marcação e o convite de colaborador em foto e em vídeo.
+
 ### 24/12/2026 · Marcas, marcação e Collab no código
 - A publicação no Instagram (fila, botão do painel, parceiros e carrossel do engine) passa a gerar a arte com logo, @refugioferradura e @ do parceiro (lib/instagram-marca.ts), marcar o parceiro e convidá-lo como colaborador.
 - Story: marcação, sem convite (a Meta não permite). Carrossel: marcação só nas fotos.
