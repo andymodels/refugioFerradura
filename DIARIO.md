@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Mirante Adventure publicado
+- Matéria 221, feed (/p/DhWZtaRmLYZ) e Story no ar.
+- Pendente: Chalés Nova Buenos Aires (faltam as fotos do João).
+
 ### 24/12/2026 · Parceiros fora da lista: Mirante Adventure e Chalés Nova Buenos Aires
 - Mirante Adventure (@mirante.adventure): matéria 221 em RASCUNHO e arte ensaiada; aguardando o sim do João.
 - Chalés Nova Buenos Aires (@chalesnovabuenosaires, indicado pelo João): a API não lê o perfil; faltam as fotos.
