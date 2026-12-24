@@ -35,6 +35,12 @@ Ler este arquivo inteiro, o `DIARIO.md`, o `AGENTS.md`, `docs/parceiros.md` e `d
 - Para publicar: depois do horário marcado, rodar `instagram-queue-reserva.yml`.
 - Conferir no Instagram se saiu e informar o link.
 
+## Marca na arte (TODOS os posts: feed, Story, carrossel e Reels)
+- Canto superior esquerdo: logo do Refúgio.
+- Canto superior direito: @refugioferradura.
+- Rodapé, no centro, em destaque: @ do parceiro.
+- Nunca publicar foto ou vídeo sem essas três marcas. Nas fotos da matéria do blog não vai marca.
+
 ## Aprovação
 Por enquanto, mostrar texto e foto ao João e esperar o sim antes de publicar.
 

@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Marca nos posts
+- Skill Posts da Rota: todo post leva logo do Refúgio (topo esquerdo), @refugioferradura (topo direito) e @ do parceiro em destaque (rodapé, centro).
+- Pendente: montar essa arte na nuvem (foto_origem hoje publica a foto sem marca).
+
 ### 24/12/2026 — Claude (skill)
 - Criada a skill `.claude/skills/posts-rota-da-ferradura/` (substitui `docs/padrao-diario.md`). Ajustar aos poucos, sempre ali.
 
