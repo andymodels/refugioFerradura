@@ -3,6 +3,7 @@ import { db, instagramQueueTable, postsTable, type InstagramQueueItem } from "@w
 import { publishCarouselToInstagram, publishSinglePhotoToInstagram, publishReelToInstagram, publishStoryToInstagram } from "./instagram";
 import { getInstagramToken } from "./instagram-token";
 import { logger } from "./logger";
+import { aplicarMarca, parceiroDaLegenda } from "./instagram-marca";
 
 // Publicador da fila do Instagram. NÃO cria, reescreve nem escolhe nada: só
 // pega o que está pronto e vencido e chama a publicação do carrossel.
@@ -198,14 +199,21 @@ export async function executarFila(): Promise<ResultadoFila> {
 
     try {
       await liberarMateria(item); // blog primeiro; se não confirmar, o Instagram não sai
-      const ehVideo = item.imageUrls.length === 1 && /\.mp4(\?|$)/i.test(item.imageUrls[0]);
-      const r = ehStoryItem(item)
-        ? await publishStoryToInstagram(item.imageUrls[0])
-        : ehVideo
-        ? await publishReelToInstagram(item.imageUrls[0], item.caption)
-        : item.imageUrls.length === 1
-          ? await publishSinglePhotoToInstagram(item.imageUrls[0], item.caption)
-          : await publishCarouselToInstagram(item.imageUrls, item.caption);
+      // Marca em todos os posts (pauta "arte-pronta" = a arte já vem com as marcas).
+      const parceiro = parceiroDaLegenda(item.caption);
+      const story = ehStoryItem(item);
+      const umVideo = item.imageUrls.length === 1 && /\.mp4(\?|$)/i.test(item.imageUrls[0]);
+      const midias: string[] = [];
+      for (const u of item.imageUrls) {
+        midias.push(item.pauta?.startsWith("arte-pronta") ? u : await aplicarMarca(u, story || umVideo ? "vertical" : "feed", parceiro));
+      }
+      const r = story
+        ? await publishStoryToInstagram(midias[0], parceiro)
+        : umVideo
+        ? await publishReelToInstagram(midias[0], item.caption, parceiro)
+        : midias.length === 1
+          ? await publishSinglePhotoToInstagram(midias[0], item.caption, parceiro)
+          : await publishCarouselToInstagram(midias, item.caption, parceiro);
       await marcarPublicado(item, r.mediaId, r.permalink ?? null);
       logger.info({ id: item.id, mediaId: r.mediaId }, "[fila-instagram] Publicado");
       res.publicados.push({ id: item.id, permalink: r.permalink ?? null });

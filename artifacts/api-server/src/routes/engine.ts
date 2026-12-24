@@ -1,3 +1,4 @@
+import { aplicarMarca, parceiroDaLegenda } from "../lib/instagram-marca";
 import { Router, type IRouter } from "express";
 import { randomUUID } from "crypto";
 import {
@@ -710,7 +711,10 @@ router.post("/instagram/carousel", async (req, res): Promise<void> => {
     return;
   }
   try {
-    const r = await publishCarouselToInstagram(imageUrls as string[], caption);
+    const parceiro = parceiroDaLegenda(caption);
+    const artes: string[] = [];
+    for (const u of imageUrls as string[]) artes.push(await aplicarMarca(u, "feed", parceiro));
+    const r = await publishCarouselToInstagram(artes, caption, parceiro);
     if (Number.isInteger(postId)) {
       await db.update(postsTable).set({ instagramPostedAt: new Date(), instagramMediaId: r.mediaId }).where(eq(postsTable.id, Number(postId)));
     }

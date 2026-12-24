@@ -17,6 +17,12 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Marcas, marcação e Collab no código
+- A publicação no Instagram (fila, botão do painel, parceiros e carrossel do engine) passa a gerar a arte com logo, @refugioferradura e @ do parceiro (lib/instagram-marca.ts), marcar o parceiro e convidá-lo como colaborador.
+- Story: marcação, sem convite (a Meta não permite). Carrossel: marcação só nas fotos.
+- Ensaio sem publicar: workflow ensaio-marca.yml.
+- Pendente: confirmar no ensaio se a Meta aceita o convite com a nossa conexão; testar vídeo real no Vercel (tempo de processamento). Nada foi publicado.
+
 ### 24/12/2026 · Marcar e convidar o parceiro
 - Regra salva na skill Posts da Rota: marcar o parceiro e convidar como colaborador em todo post (Story: só marcação).
 - Pendente: a publicação automática (fila e botão do painel) ainda não envia marcação nem convite.

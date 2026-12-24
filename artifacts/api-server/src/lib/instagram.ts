@@ -5,6 +5,7 @@ import { logger } from "./logger";
 import { extractInstagramHandle } from "./partner-extraction";
 import { makeInstagramSafeImage } from "./media-library";
 import { getInstagramToken } from "./instagram-token";
+import { aplicarMarca, marcarEConvidar, parceiroDoConteudo } from "./instagram-marca";
 
 const GRAPH_API_VERSION = "v21.0";
 
@@ -54,7 +55,7 @@ function buildFallbackCaption(post: Post, featuredHandle: string | null): string
 }
 
 export async function generateInstagramCaption(post: Post): Promise<string> {
-  const featuredHandle = extractInstagramHandle(post.content);
+  const featuredHandle = parceiroDoConteudo(post.content) ?? extractInstagramHandle(post.content);
 
   try {
     const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -225,17 +226,19 @@ export async function publishPostToInstagram(post: Post): Promise<InstagramPubli
 
   const caption = await generateInstagramCaption(post);
 
+  const parceiro = parceiroDoConteudo(post.content);
   const containerUrl = new URL(`https://graph.instagram.com/${GRAPH_API_VERSION}/${igUserId}/media`);
+  marcarEConvidar(containerUrl, parceiro, { marcar: true, convidar: true, posicao: source.kind !== "video" });
   if (source.kind === "video") {
     // media_type=REELS é obrigatório pro Instagram aceitar video_url neste
     // endpoint — vídeo publicado sem isso é rejeitado.
     containerUrl.searchParams.set("media_type", "REELS");
-    containerUrl.searchParams.set("video_url", source.url);
+    containerUrl.searchParams.set("video_url", await aplicarMarca(source.url, "vertical", parceiro));
   } else {
     // A Meta pode aceitar HEIC e ainda publicar um quadro preto. A conversão
     // acontece antes do envio, inclusive para posts antigos criados no editor.
     const safeImageUrl = await makeInstagramSafeImage(source.url, post.id);
-    containerUrl.searchParams.set("image_url", safeImageUrl);
+    containerUrl.searchParams.set("image_url", await aplicarMarca(safeImageUrl, "feed", parceiro));
   }
   containerUrl.searchParams.set("caption", caption);
   containerUrl.searchParams.set("access_token", accessToken);
@@ -281,7 +284,7 @@ export async function publishPostToInstagram(post: Post): Promise<InstagramPubli
 // carrossel com a legenda e publica. As imagens devem ser JPEG públicas; o
 // Instagram recorta todas para a proporção da 1ª. Não altera o fluxo de
 // publicação de uma mídia só (publishPostToInstagram).
-export async function publishCarouselToInstagram(imageUrls: string[], caption: string): Promise<InstagramPublishResult> {
+export async function publishCarouselToInstagram(imageUrls: string[], caption: string, parceiro: string | null = null): Promise<InstagramPublishResult> {
   const accessToken = (await getInstagramToken()).token;
   const igUserId = process.env.INSTAGRAM_BUSINESS_ID;
   if (!accessToken || !igUserId) {
@@ -303,6 +306,7 @@ export async function publishCarouselToInstagram(imageUrls: string[], caption: s
     } else {
       itemUrl.searchParams.set("image_url", imageUrl);
     }
+    if (!ehVideo) marcarEConvidar(itemUrl, parceiro, { marcar: true, posicao: true });
     itemUrl.searchParams.set("is_carousel_item", "true");
     itemUrl.searchParams.set("access_token", accessToken);
     const itemRes = await fetch(itemUrl, { method: "POST" });
@@ -322,6 +326,7 @@ export async function publishCarouselToInstagram(imageUrls: string[], caption: s
 
   const containerUrl = new URL(`https://graph.instagram.com/${GRAPH_API_VERSION}/${igUserId}/media`);
   containerUrl.searchParams.set("media_type", "CAROUSEL");
+  marcarEConvidar(containerUrl, parceiro, { convidar: true });
   containerUrl.searchParams.set("children", children.join(","));
   containerUrl.searchParams.set("caption", caption.slice(0, 2200));
   containerUrl.searchParams.set("access_token", accessToken);
@@ -350,7 +355,7 @@ export async function publishCarouselToInstagram(imageUrls: string[], caption: s
 
 // Publica UMA foto (JPEG pública) no feed do Instagram oficial, com legenda. É o formato do post
 // diário: uma foto boa, sem texto sobre a imagem, e o texto todo na legenda.
-export async function publishSinglePhotoToInstagram(imageUrl: string, caption: string): Promise<InstagramPublishResult> {
+export async function publishSinglePhotoToInstagram(imageUrl: string, caption: string, parceiro: string | null = null): Promise<InstagramPublishResult> {
   const accessToken = (await getInstagramToken()).token;
   const igUserId = process.env.INSTAGRAM_BUSINESS_ID;
   if (!accessToken || !igUserId) {
@@ -358,6 +363,7 @@ export async function publishSinglePhotoToInstagram(imageUrl: string, caption: s
   }
   const containerUrl = new URL(`https://graph.instagram.com/${GRAPH_API_VERSION}/${igUserId}/media`);
   containerUrl.searchParams.set("image_url", imageUrl);
+  marcarEConvidar(containerUrl, parceiro, { marcar: true, convidar: true, posicao: true });
   containerUrl.searchParams.set("caption", caption.slice(0, 2200));
   containerUrl.searchParams.set("access_token", accessToken);
   const containerRes = await fetch(containerUrl, { method: "POST" });
@@ -385,7 +391,7 @@ export async function publishSinglePhotoToInstagram(imageUrl: string, caption: s
 // Publica UM vídeo (MP4 público) como Reel no feed do Instagram oficial (também aparece no feed da grade).
 // Vídeo demora para processar: espera o container ficar FINISHED (até ~90 s) antes de publicar. Se a
 // chamada estourar o tempo, a fila reconcilia com o Instagram (recuperarPresos) antes de tentar de novo.
-export async function publishReelToInstagram(videoUrl: string, caption: string): Promise<InstagramPublishResult> {
+export async function publishReelToInstagram(videoUrl: string, caption: string, parceiro: string | null = null): Promise<InstagramPublishResult> {
   const accessToken = (await getInstagramToken()).token;
   const igUserId = process.env.INSTAGRAM_BUSINESS_ID;
   if (!accessToken || !igUserId) {
@@ -395,6 +401,7 @@ export async function publishReelToInstagram(videoUrl: string, caption: string):
   containerUrl.searchParams.set("media_type", "REELS");
   containerUrl.searchParams.set("video_url", videoUrl);
   containerUrl.searchParams.set("share_to_feed", "true");
+  marcarEConvidar(containerUrl, parceiro, { marcar: true, convidar: true });
   containerUrl.searchParams.set("caption", caption.slice(0, 2200));
   containerUrl.searchParams.set("access_token", accessToken);
   const containerRes = await fetch(containerUrl, { method: "POST" });
@@ -421,7 +428,7 @@ export async function publishReelToInstagram(videoUrl: string, caption: string):
 
 // Publica UM Story (foto JPEG ou vídeo MP4 públicos, de preferência 1080x1920) no perfil oficial.
 // Story não tem legenda pela API; texto e @ já vão desenhados na própria arte.
-export async function publishStoryToInstagram(mediaUrl: string): Promise<InstagramPublishResult> {
+export async function publishStoryToInstagram(mediaUrl: string, parceiro: string | null = null): Promise<InstagramPublishResult> {
   const accessToken = (await getInstagramToken()).token;
   const igUserId = process.env.INSTAGRAM_BUSINESS_ID;
   if (!accessToken || !igUserId) {
@@ -430,6 +437,7 @@ export async function publishStoryToInstagram(mediaUrl: string): Promise<Instagr
   const ehVideo = /\.mp4(\?|$)/i.test(mediaUrl);
   const containerUrl = new URL(`https://graph.instagram.com/${GRAPH_API_VERSION}/${igUserId}/media`);
   containerUrl.searchParams.set("media_type", "STORIES");
+  marcarEConvidar(containerUrl, parceiro, { marcar: true });
   containerUrl.searchParams.set(ehVideo ? "video_url" : "image_url", mediaUrl);
   containerUrl.searchParams.set("access_token", accessToken);
   const containerRes = await fetch(containerUrl, { method: "POST" });
@@ -454,15 +462,6 @@ export async function publishStoryToInstagram(mediaUrl: string): Promise<Instagr
   return { mediaId: publishData.id, caption: "", permalink };
 }
 
-// O Instagram não tem sticker de menção via API (isso só existe no app,
-// composto manualmente) — pra Story em foto, grava o @ do parceiro
-// visualmente na imagem via transformação do Cloudinary, garantindo o
-// crédito mesmo sem a marcação nativa clicável.
-function overlayHandleOnImage(url: string, handle: string): string {
-  const text = encodeURIComponent(`@${handle}`).replace(/,/g, "%2C").replace(/\//g, "%2F");
-  const layer = `l_text:Arial_48_bold:${text},co_white,b_rgb:00000090,g_south,y_60`;
-  return url.replace("/upload/", `/upload/${layer}/`);
-}
 
 export interface PartnerContentToPublish {
   id: number;
@@ -496,11 +495,7 @@ export async function publishPartnerContentToInstagram(
   let mediaUrlToUse = isVideo ? item.mediaUrl : await makeInstagramSafeImage(item.mediaUrl, item.id);
   let caption: string | undefined;
 
-  if (item.tipoConteudo === "story") {
-    if (!isVideo && handle) {
-      mediaUrlToUse = overlayHandleOnImage(mediaUrlToUse, handle);
-    }
-  } else {
+  if (item.tipoConteudo !== "story") {
     caption = handle
       ? `Conteúdo de @${handle} — ${partner.nomeEstabelecimento}.\n\n📍 @${handle}`
       : partner.nomeEstabelecimento;
@@ -518,6 +513,10 @@ export async function publishPartnerContentToInstagram(
     containerUrl.searchParams.set("image_url", mediaUrlToUse);
     if (caption) containerUrl.searchParams.set("caption", caption);
   }
+  const story = item.tipoConteudo === "story";
+  const arte = await aplicarMarca(mediaUrlToUse, story || isVideo ? "vertical" : "feed", handle ?? null);
+  containerUrl.searchParams.set(isVideo ? "video_url" : "image_url", arte);
+  marcarEConvidar(containerUrl, handle, { marcar: true, convidar: !story, posicao: !isVideo });
   containerUrl.searchParams.set("access_token", accessToken);
 
   const containerRes = await fetch(containerUrl, { method: "POST" });

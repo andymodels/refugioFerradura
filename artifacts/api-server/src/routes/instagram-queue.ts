@@ -1,3 +1,4 @@
+import { ensaiarPost } from "../lib/instagram-ensaio";
 import { Router, type IRouter } from "express";
 import crypto from "crypto";
 import { db, instagramQueueTable, postsTable, partnerMediaTable, instagramPartnersTable } from "@workspace/db";
@@ -89,6 +90,22 @@ cronRouter.post("/arquivar-midia", async (req, res): Promise<void> => {
   } catch (err: any) {
     logger.error({ erro: String(err?.message ?? err) }, "[fila-instagram] Falha ao arquivar mídia");
     res.status(502).json({ status: "error", erro: String(err?.message ?? err).slice(0, 200) });
+  }
+});
+
+// Ensaio da arte: gera a mídia marcada e cria o container no Instagram SEM publicar, para conferir
+// se a Meta aceita a marcação e o convite de colaborador.
+cronRouter.post("/ensaio-marca", async (req, res): Promise<void> => {
+  if (!autorizado(req, res)) return;
+  const { url, parceiro, formato } = req.body || {};
+  if (!isB2Url(url)) {
+    res.status(400).json({ erro: "url deve ser do nosso B2." });
+    return;
+  }
+  try {
+    res.json(await ensaiarPost(String(url), formato === "vertical" ? "vertical" : "feed", parceiro ? String(parceiro) : null));
+  } catch (err: any) {
+    res.status(502).json({ erro: String(err?.message ?? err).slice(0, 300) });
   }
 });
 

@@ -1,0 +1,36 @@
+name: Ensaio da arte do post (não publica)
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "URL da foto ou vídeo no nosso B2"
+        required: true
+      parceiro:
+        description: "@ do parceiro, sem arroba"
+        required: false
+        default: ""
+      formato:
+        description: "feed ou vertical"
+        required: false
+        default: "feed"
+
+permissions:
+  contents: read
+
+jobs:
+  ensaio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Ensaiar
+        env:
+          URL: ${{ inputs.url }}
+          PARCEIRO: ${{ inputs.parceiro }}
+          FORMATO: ${{ inputs.formato }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          jq -n --arg url "$URL" --arg parceiro "$PARCEIRO" --arg formato "$FORMATO" '{url:$url,parceiro:$parceiro,formato:$formato}' > b.json
+          curl --silent --show-error --max-time 300 -X POST -H "Authorization: Bearer ${CRON_SECRET}" -H "Content-Type: application/json" \
+            --data @b.json https://refugioferradura.com.br/api/cron/instagram-queue/ensaio-marca
+          echo

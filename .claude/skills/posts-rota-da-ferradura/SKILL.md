@@ -48,6 +48,8 @@ Ler este arquivo inteiro, o `DIARIO.md`, o `AGENTS.md`, `docs/parceiros.md` e `d
 - Story não tem colaborador: só marcar o parceiro.
 - Antes de publicar, conferir que marcação e convite entraram. Se o meio de publicação não fizer isso, não publicar e avisar o João.
 
+**No código (24/12/2026):** a publicação (fila e botão do painel) já aplica as três marcas, marca o parceiro e convida como colaborador. Na legenda, o único @ além do nosso deve ser o do parceiro (com mais de um, sai sem parceiro). Arte que já vem pronta com as marcas: pauta começando com "arte-pronta". Antes de um formato novo, ensaiar sem publicar: Actions "Ensaio da arte do post".
+
 ## Aprovação
 Por enquanto, mostrar texto e foto ao João e esperar o sim antes de publicar.
 
