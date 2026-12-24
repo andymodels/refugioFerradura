@@ -42,6 +42,15 @@ on:
         required: false
         default: ""
 
+      formato:
+        description: "feed ou story"
+        required: false
+        default: "feed"
+      sem_tags:
+        description: "true = a legenda vai exatamente como escrita, sem hashtags"
+        required: false
+        default: "false"
+
 permissions:
   contents: read
 
@@ -61,6 +70,8 @@ jobs:
           FOTO_ORIGEM: ${{ inputs.foto_origem }}
           POST_ID: ${{ inputs.post_id }}
           URL_MATERIA: ${{ inputs.url_materia }}
+          FORMATO: ${{ inputs.formato }}
+          SEM_TAGS: ${{ inputs.sem_tags }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           ORIGEM="$VIDEO_ORIGEM"; TIPO=video
@@ -95,8 +106,9 @@ jobs:
           else
             CAPTION="$(printf '%s\n\n%s' "$LEGENDA" "$TAGS")"
           fi
-          jq -n --arg titulo "$TITULO" --arg quando "$QUANDO" --arg caption "$CAPTION" --arg imgs "$IMAGENS" --arg post "$POST_ID" '
-            {titulo:$titulo, scheduledAt:$quando, caption:$caption, imageUrls:($imgs|split(" ")|map(select(length>0))), pauta:"teste: ponta a ponta"}
+          if [ "$SEM_TAGS" = "true" ]; then CAPTION="$LEGENDA"; fi
+          jq -n --arg formato "$FORMATO" --arg titulo "$TITULO" --arg quando "$QUANDO" --arg caption "$CAPTION" --arg imgs "$IMAGENS" --arg post "$POST_ID" '
+            {titulo:$titulo, scheduledAt:$quando, caption:$caption, imageUrls:($imgs|split(" ")|map(select(length>0))), formato:$formato, pauta:"manual"}
             + (if $post != "" then {postId:($post|tonumber)} else {} end)' > body.json
           echo "Horário marcado (UTC): $QUANDO"
           code=$(curl --silent --max-time 120 -o resp.json -w "%{http_code}" -X POST \
