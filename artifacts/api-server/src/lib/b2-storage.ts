@@ -31,7 +31,7 @@ function endpoint(): string {
   return /^https?:\/\//i.test(value) ? value : `https://${value}`;
 }
 
-function bucket(): string {
+export function bucket(): string {
   return required("B2_BUCKET");
 }
 

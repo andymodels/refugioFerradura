@@ -7,7 +7,8 @@ import ffmpegPath from "ffmpeg-static";
 import satori from "satori";
 import sharp from "sharp";
 import { Resvg } from "@resvg/resvg-js";
-import { uploadMediaBuffer } from "./b2-storage";
+import { PutObjectCommand } from "@aws-sdk/client-s3";
+import { b2PublicUrl, bucket, getB2Client } from "./b2-storage";
 import { INTER_800_BASE64 } from "./fonte-marca";
 import { LOGO_BRANCA_BASE64 } from "./logo-refugio-branco";
 
@@ -125,12 +126,11 @@ export async function aplicarMarca(url: string, formato: FormatoMarca, parceiro:
   const entrada = await baixar(url);
   const body = ehVideo ? await marcarVideo(entrada, formato, parceiro) : await marcarFoto(entrada, formato, parceiro);
   const ext = ehVideo ? "mp4" : "jpg";
-  const enviado: any = await uploadMediaBuffer({
-    body,
-    filename: `post.${ext}`,
-    contentType: ehVideo ? "video/mp4" : "image/jpeg",
-    type: ehVideo ? "video" : "image",
-    key: `refugio-da-ferradura/post-marca/${Date.now()}-${Math.round(Math.random() * 1e9)}.${ext}`,
-  } as any);
-  return typeof enviado === "string" ? enviado : enviado.url;
+  // Envio direto: uploadMediaBuffer reduziria a imagem para WebP 740px, que o Instagram recusa.
+  const key = `refugio-da-ferradura/post-marca/${Date.now()}-${Math.round(Math.random() * 1e9)}.${ext}`;
+  await getB2Client().send(new PutObjectCommand({
+    Bucket: bucket(), Key: key, Body: body, ContentType: ehVideo ? "video/mp4" : "image/jpeg",
+    CacheControl: "public, max-age=31536000, immutable",
+  }));
+  return b2PublicUrl(key);
 }
