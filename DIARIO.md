@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 — Claude (padrão diário)
+- João definiu o padrão: 1 parceiro por dia, matéria nova no blog, 1 post no feed e 1 Story. Regras em `docs/padrao-diario.md`. Nada agendado ainda.
+- Rascunho de texto do Buena Villa Steak House enviado para aprovação (casa nova; cadastro ainda aponta @buenavillabistro).
+
 ### 24/12/2026 — Claude (lista de parceiros)
 - Criado `docs/parceiros.md` a partir do painel admin (75 estabelecimentos, sem telefones porque o repositório é público).
 - Pendente: telefones em um repositório privado (`refugio-parceiros`), se o João criar. Revisar o @ do Colher de Pau.
