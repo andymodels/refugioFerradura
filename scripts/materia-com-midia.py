@@ -9,35 +9,40 @@ AUTH = {"Authorization": "Bearer " + os.environ["CRON_SECRET"], "Content-Type": 
 
 def chamar(caminho, corpo=None):
     dados = json.dumps(corpo).encode() if corpo is not None else None
-    req = urllib.request.Request(BASE + caminho, data=dados, headers=AUTH)
-    with urllib.request.urlopen(req, timeout=280) as r:
-        return json.load(r)
+    recache, feitos = {}, {}
 
-p = json.loads(os.environ["PAYLOAD"])
-handle = p.pop("handle")
-q = urllib.parse.urlencode({"handles": handle, "detalhe": "1"})
-posts = chamar("/instagram-queue/diag-instagram?" + q)["facebook"]["businessDiscovery"][0]["postsDetalhe"]
-por_codigo = {x["permalink"].rstrip("/").split("/")[-1]: x for x in posts}
-feitos = {}
+def posts_de(h):
+    if h not in cache:
+        q = urllib.parse.urlencode({"handles": h, "detalhe": "1"})
+        lista = chamar("/instagram-queue/diag-instagram?" + q)["facebook"]["businessDiscovery"][0]["postsDetalhe"]
+        cache[h] = {x["permalink"].rstrip("/").split("/")[-1]: x for x in lista}
+    return cache[h]
 
 def arquivar(ref):
+    """ref: CODIGO, CODIGO#N ou perfil:CODIGO#N. Devolve None se a mídia não puder ser baixada."""
     if ref in feitos:
         return feitos[ref]
-    codigo, _, n = ref.partition("#")
-    post = por_codigo[codigo]
-    if n:
-        item = post["filhos"][int(n) - 1]
-        tipo, url = item["tipo"], item["url"]
-    else:
-        tipo, url = post["tipo"], post["imagem"]
-    r = chamar("/instagram-queue/arquivar-midia",
-               {"url": url, "tipo": "video" if tipo == "VIDEO" else "image", "nome": handle})
+    h, _, resto = ref.rpartition(":")
+    h = h or handle
+    codigo, _, n = resto.partition("#")
+    try:
+        post = posts_de(h)[codigo]
+        if n:
+            item = post["filhos"][int(n) - 1]
+            tipo, url = item["tipo"], item["url"]
+        else:
+            tipo, url = post["tipo"], post["imagem"]
+        r = chamar("/instagram-queue/arquivar-midia",
+                   {"url": url, "tipo": "video" if tipo == "VIDEO" else "image", "nome": h})
+    except Exception as e:
+        print("FALHOU", ref, e)
+        return None
     print("guardado", ref, r["url"])
     feitos[ref] = r["url"]
     return r["url"]
 
 for s in p["sections"]:
-    s["midias"] = [arquivar(x) for x in s.pop("posts", [])]
+    s["midias"] = [u for u in (arquivar(x) for x in s.pop("posts", [])) if u]
 p["coverImage"] = arquivar(p.pop("capa"))
 r = chamar("/create-draft-post", p)
 print("RASCUNHO", json.dumps(r))
