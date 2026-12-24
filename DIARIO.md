@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 — Claude (lista de parceiros)
+- Criado `docs/parceiros.md` a partir do painel admin (75 estabelecimentos, sem telefones porque o repositório é público).
+- Pendente: telefones em um repositório privado (`refugio-parceiros`), se o João criar. Revisar o @ do Colher de Pau.
+
 ### 24/12/2026 — Claude
 - Análise dos posts automáticos: pararam porque a fila ficou vazia e não há tarefa que produza conteúdo (último post em 20/11). Agendamentos do GitHub seguem desligados desde 04/11, inclusive a renovação do token do Instagram (última em 01/11, vence por volta de 31/12: pendente).
 - `enfileirar-manual.yml` agora aceita `foto_origem` (foto do CDN do Instagram), além de vídeo.
