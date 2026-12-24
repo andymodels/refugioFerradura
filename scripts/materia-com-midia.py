@@ -4,7 +4,8 @@
 import json, os, urllib.request, urllib.parse
 
 BASE = "https://refugioferradura.com.br/api/cron"
-AUTH = {"Authorization": "Bearer " + os.environ["CRON_SECRET"], "Content-Type": "application/json"}
+AUTH = {"Authorization": "Bearer " + os.environ["CRON_SECRET"], "Content-Type": "application/json",
+        "User-Agent": "curl/8.5.0"}
 
 def chamar(caminho, corpo=None):
     dados = json.dumps(corpo).encode() if corpo is not None else None
