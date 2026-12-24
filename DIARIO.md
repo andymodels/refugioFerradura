@@ -17,6 +17,11 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Parceiros fora da lista: Mirante Adventure e Chalés Nova Buenos Aires
+- Mirante Adventure (@mirante.adventure): matéria 221 em RASCUNHO e arte ensaiada; aguardando o sim do João.
+- Chalés Nova Buenos Aires (@chalesnovabuenosaires, indicado pelo João): a API não lê o perfil; faltam as fotos.
+- Nada publicado. Nenhum dos dois está em docs/parceiros.md.
+
 ### 24/12/2026 · Brasa Mar publicado
 - Matéria 220 no ar, Reels https://www.instagram.com/reel/DhWAASBhdNE/ e Story. Marcas na arte e marcação conferidas no Reels; aceite do convite de colaborador ainda não confirmado.
 - A chamada da fila devolveu HTTP 524 (demora no vídeo), mas os dois saíram. Antes de repetir, conferir com fila-saude.yml.
