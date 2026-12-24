@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Post do Brasa Mar preparado
+- Rodízio: @brasa_mar_ (autorizado). Matéria criada como rascunho (id 220) e arte do Reels gerada com as marcas, a partir do vídeo DhNtLiixgPr (43s).
+- Nada publicado: aguarda o sim do João (matéria, feed e Story).
+
 ### 24/12/2026 · Fecho das legendas e ensaio aprovado
 - Toda legenda publicada pelo sistema termina chamando para refugioferradura.com.br (salvar e compartilhar).
 - Ensaio sem publicar: a Meta aceitou a marcação e o convite de colaborador em foto e em vídeo.
