@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Brasa Mar publicado
+- Matéria 220 no ar, Reels https://www.instagram.com/reel/DhWAASBhdNE/ e Story. Marcas na arte e marcação conferidas no Reels; aceite do convite de colaborador ainda não confirmado.
+- A chamada da fila devolveu HTTP 524 (demora no vídeo), mas os dois saíram. Antes de repetir, conferir com fila-saude.yml.
+
 ### 24/12/2026 · Post do Brasa Mar preparado
 - Rodízio: @brasa_mar_ (autorizado). Matéria criada como rascunho (id 220) e arte do Reels gerada com as marcas, a partir do vídeo DhNtLiixgPr (43s).
 - Nada publicado: aguarda o sim do João (matéria, feed e Story).
