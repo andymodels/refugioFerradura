@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Marcar e convidar o parceiro
+- Regra salva na skill Posts da Rota: marcar o parceiro e convidar como colaborador em todo post (Story: só marcação).
+- Pendente: a publicação automática (fila e botão do painel) ainda não envia marcação nem convite.
+
 ### 24/12/2026 · Matérias de fim de ano e Café com Foto publicadas
 - Publicadas no blog: id 218 (Fim de ano na Rota) e 219 (Café com Foto). Fontes: posts dos parceiros lidos em 24/12. Mídia de vários parceiros via materia-com-midia.yml (refs perfil:CODIGO#N).
 - Instagram das duas NÃO foi postado: o blog não posta sozinho (botão no painel) e a arte com as três marcas ainda não está pronta.

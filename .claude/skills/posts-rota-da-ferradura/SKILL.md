@@ -41,6 +41,13 @@ Ler este arquivo inteiro, o `DIARIO.md`, o `AGENTS.md`, `docs/parceiros.md` e `d
 - Rodapé, no centro, em destaque: @ do parceiro.
 - Nunca publicar foto ou vídeo sem essas três marcas. Nas fotos da matéria do blog não vai marca.
 
+## Marcar e convidar o parceiro (TODOS os posts do Instagram)
+- Marcar o @ do parceiro na foto ou no vídeo.
+- Convidar o parceiro como colaborador (Collab), para o post aparecer também no perfil dele quando ele aceitar.
+- Citar o @ na legenda.
+- Story não tem colaborador: só marcar o parceiro.
+- Antes de publicar, conferir que marcação e convite entraram. Se o meio de publicação não fizer isso, não publicar e avisar o João.
+
 ## Aprovação
 Por enquanto, mostrar texto e foto ao João e esperar o sim antes de publicar.
 
