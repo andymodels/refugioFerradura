@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 25/12/2026 · Matéria extra: guia da Rota da Ferradura
+- Rascunho 223 criado e revisado (6 fotos, 7 vídeos, capa do Bosque das Pedras, créditos por bloco). Aguarda aprovação do João. Não publicado.
+- Pedido do João: não inventar dados e dar crédito discreto às fotos.
+
 ### 25/12/2026 · Regra do Magnific
 - João: Magnific só se não gastar créditos (apenas para ver fotos). Regra incluída na skill dos Posts da Rota.
 
