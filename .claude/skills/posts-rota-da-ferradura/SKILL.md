@@ -73,7 +73,15 @@ Toda legenda termina levando a pessoa para o site (o código acrescenta sozinho;
 9. Rodar `instagram-queue-reserva.yml` e conferir com `fila-saude.yml` (`ultimoPublicado`). O HTTP 503 de fila vazia é normal. Se o run der timeout, conferir antes de repetir, para não duplicar.
 10. Registrar em `docs/rodizio.md` e `DIARIO.md`, commit e push na `main`.
 11. Avisar o João em poucas linhas: parceiro, links, pulados e se a Situação não era "Autorizado a repostar".
-- Falha de token, login ou workflow: parar, não contornar, avisar em uma frase.
+- Falhas: seguir a seção "Não pode falhar". Senha, login ou captcha: nunca contornar; avisar.
+
+## Não pode falhar
+- Há duas tarefas agendadas por dia: a publicação (8h47) e a conferência (17h47). A conferência publica se o dia ficou sem post.
+- Problema com um parceiro (mídia, API, imagem): anotar e passar ao próximo da lista, até publicar um.
+- Falha passageira (rede, timeout, erro 5xx, workflow): tentar de novo até 3 vezes, com alguns minutos entre elas. Antes de repetir, conferir com `fila-saude.yml` e no `rodizio.md` se já saiu, para nunca duplicar.
+- Publicação incompleta (saiu feed e não saiu Story, ou o contrário): completar só o que falta, com o mesmo parceiro.
+- Erro de token: rodar `refresh-instagram-token.yml` uma vez e tentar de novo. A renovação automática roda nos dias 1 e 15.
+- Não precisa da interação do João. Só avisar o que foi feito ou o que, depois das tentativas, não deu.
 
 ## Segurança
 Repositório público: nunca salvar telefones de parceiros, senhas ou chaves.

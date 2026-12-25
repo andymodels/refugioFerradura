@@ -17,6 +17,11 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Rotina reforçada e token renovado
+- Token do Instagram renovado: vence em 23/02/2027.
+- Renovação automática religada (dias 1 e 15), para a rotina diária não parar.
+- Segunda tarefa diária (17h47) confere e publica se faltar.
+
 ### 24/12/2026 · Rotina diária dos Posts da Rota
 - Skill atualizada: rotina na nuvem, 1 parceiro da lista por dia, publica sem pedir aprovação.
 - Pendente: token do Instagram vence por volta de 31/12/2026.
