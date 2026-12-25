@@ -12,10 +12,16 @@ Repositório: `andymodels/refugioFerradura`
 ## Onde paramos (estado atual)
 
 - **Diário criado em:** 30/11/2026. O histórico abaixo foi montado a partir dos commits do GitHub. A próxima IA que trabalhar aqui deve completar este bloco depois de ler o código.
-- **Última mudança:** 2026-11-18: skill refugio_post: nome da pasta = @ do parceiro; Reels com varios videos brutos sao montados por mim
-- **Em andamento / pendente:** a preencher na próxima sessão.
+- **Última mudança:** 25/12/2026: Posts da Rota, Balaio Restaurante publicado (matéria 222, feed e Story).
+- **Em andamento / pendente:** rotina diária dos Posts da Rota; definir como ver as imagens na nuvem.
 
 ## Registro (mais recente em cima)
+
+### 25/12/2026 · Balaio Restaurante publicado
+- Matéria 222, feed https://www.instagram.com/p/DhWy-RVEW3X/ e Story no ar (rotina rodou logo após a meia-noite). Fotos: risoto de cordeiro (capa, feed e Story) e ceviche (matéria).
+- Balaio consta como "Conferido", não "Autorizado a repostar". Marcação e convite de colaborador são feitos pelo código; não foram conferidos no Instagram.
+- O feed falhou na 1ª tentativa ("media is not ready") e saiu na 2ª, sem duplicar.
+- Pendente: a sessão não tem navegador na nuvem e a rede bloqueia as imagens (CDN do Instagram, B2 e o site). Para olhar as fotos, tentei importar 4 pelo Magnific; o modo automático bloqueou parte (1 importação e 1 leitura). Só usei as 2 fotos vistas. Definir com o João como a rotina deve ver as imagens.
 
 ### 24/12/2026 · Rotina reforçada e token renovado
 - Token do Instagram renovado: vence em 23/02/2027.
