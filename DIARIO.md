@@ -17,6 +17,9 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 25/12/2026 · Regra do Magnific
+- João: Magnific só se não gastar créditos (apenas para ver fotos). Regra incluída na skill dos Posts da Rota.
+
 ### 25/12/2026 · Balaio Restaurante publicado
 - Matéria 222, feed https://www.instagram.com/p/DhWy-RVEW3X/ e Story no ar (rotina rodou logo após a meia-noite). Fotos: risoto de cordeiro (capa, feed e Story) e ceviche (matéria).
 - Balaio consta como "Conferido", não "Autorizado a repostar". Marcação e convite de colaborador são feitos pelo código; não foram conferidos no Instagram.

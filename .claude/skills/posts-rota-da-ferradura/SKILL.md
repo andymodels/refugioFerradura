@@ -85,3 +85,10 @@ Toda legenda termina levando a pessoa para o site (o código acrescenta sozinho;
 
 ## Segurança
 Repositório público: nunca salvar telefones de parceiros, senhas ou chaves.
+
+## Magnific: custo zero (pedido do João, 25/12/2026)
+
+- Pode usar o Magnific **somente para ver as fotos do parceiro** (importar e abrir), e só se a operação não gastar créditos.
+- Proibido gerar, ampliar (upscale), editar, recortar, remover fundo ou qualquer outra ação que gaste créditos.
+- Na dúvida se uma operação é cobrada, não faça. Se não conseguir ver as fotos sem custo, não use o Magnific e avise o João.
+
