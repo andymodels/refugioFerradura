@@ -17,6 +17,10 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 24/12/2026 · Rotina diária dos Posts da Rota
+- Skill atualizada: rotina na nuvem, 1 parceiro da lista por dia, publica sem pedir aprovação.
+- Pendente: token do Instagram vence por volta de 31/12/2026.
+
 ### 24/12/2026 · Mirante Adventure publicado
 - Matéria 221, feed (/p/DhWZtaRmLYZ) e Story no ar.
 - Pendente: Chalés Nova Buenos Aires (faltam as fotos do João).

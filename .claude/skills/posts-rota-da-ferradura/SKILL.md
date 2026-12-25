@@ -58,13 +58,22 @@ Toda legenda termina levando a pessoa para o site (o código acrescenta sozinho;
 📌 Salve este post e compartilhe com quem vai com você.
 
 ## Aprovação
-Por enquanto, mostrar texto e foto ao João e esperar o sim antes de publicar.
+- Rotina diária agendada: publica sozinha, sem pedir aprovação (pedido do João em 24/12/2026).
+- Pedido avulso no chat: mostrar texto e foto ao João e esperar o sim.
 
-## Pendências (antes de agendar o diário)
-- Rodízio com todos ou só os autorizados.
-- Horário (sugestão: 9h).
-- Renovação do token do Instagram (desligada; vence por volta de 31/12/2026).
-- Testar o Story e a matéria com fotos pela nuvem.
+## Rotina diária (1 parceiro por dia, na nuvem)
+1. Se `docs/rodizio.md` já tem "Publicado" com a data de hoje (fuso America/Sao_Paulo), encerrar sem fazer nada.
+2. Seguir a ordem de `docs/parceiros.md`, de cima para baixo, a partir de quem ainda não está no `rodizio.md`. No fim da lista, recomeçar. Só a lista: nenhum lugar de fora entra na rotina.
+3. Pular (e anotar o motivo) quem não postou nos últimos 30 dias, quem a API não lê, quem não é mais o lugar ou quem não tem mídia limpa. Passar ao próximo até achar um. Uma publicação por dia.
+4. Posts do parceiro: rodar `diagnostico-instagram-api.yml` (`handles`, até 5; `detalhe=1`). O JSON no log tem `facebook.businessDiscovery[].postsDetalhe[]` (tipo, quando, permalink, imagem, filhos, legenda).
+5. Matéria: `materia-com-midia.yml`, input `payload` (handle, capa, title, subtitle, metaDescription, sections com heading, paragraphHtml e posts "CODIGO" ou "CODIGO#N"). Capa sempre foto, nunca vídeo. O log traz as URLs no B2 e o id do rascunho.
+6. Olhar cada imagem escolhida abrindo a URL do B2 no navegador da nuvem. Sem conseguir ver, não publicar.
+7. Feed: `enfileirar-manual.yml` com `foto_origem` (URL `imagem` do CDN) ou `video_origem` (Reels), `post_id` da matéria, `legenda` já com o fecho, `sem_tags=true`, `formato=feed`, `minutos=0`.
+8. Story: mesmo workflow, `formato=story`, `legenda` = "Story @parceiro", sem `post_id`.
+9. Rodar `instagram-queue-reserva.yml` e conferir com `fila-saude.yml` (`ultimoPublicado`). O HTTP 503 de fila vazia é normal. Se o run der timeout, conferir antes de repetir, para não duplicar.
+10. Registrar em `docs/rodizio.md` e `DIARIO.md`, commit e push na `main`.
+11. Avisar o João em poucas linhas: parceiro, links, pulados e se a Situação não era "Autorizado a repostar".
+- Falha de token, login ou workflow: parar, não contornar, avisar em uma frase.
 
 ## Segurança
 Repositório público: nunca salvar telefones de parceiros, senhas ou chaves.
