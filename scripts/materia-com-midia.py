@@ -47,6 +47,12 @@ def arquivar(ref):
     feitos[ref] = r["url"]
     return r["url"]
 
+# "somente_midia": lista de refs -> só guarda no B2, sem criar matéria.
+if "somente_midia" in p:
+    for x in p["somente_midia"]:
+        arquivar(x)
+    raise SystemExit(0)
+
 for s in p["sections"]:
     s["midias"] = [u for u in (arquivar(x) for x in s.pop("posts", [])) if u]
 p["coverImage"] = arquivar(p.pop("capa"))

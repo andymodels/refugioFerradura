@@ -17,6 +17,8 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+- 25/12/2026: guia da Rota (matéria 223) recebeu mais fotos a pedido do João (capa panorâmica, Pedra do Elefante, cachoeiras). `scripts/materia-com-midia.py` ganhou o modo `somente_midia` (só guarda no B2).
+
 ### 25/12/2026 · Matéria extra: guia da Rota da Ferradura
 - Rascunho 223 criado e revisado (6 fotos, 7 vídeos, capa do Bosque das Pedras, créditos por bloco). Aguarda aprovação do João. Não publicado.
 - Pedido do João: não inventar dados e dar crédito discreto às fotos.
