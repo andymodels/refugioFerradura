@@ -17,6 +17,12 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 26/12/2026 · Semana de 27/12 a 02/01 montada na fila
+- Matérias 225 a 231 em rascunho (cada uma vai ao ar junto com o post do feed), feed e Story agendados para 06h55. Fila conferida: 7 dias cobertos, sem falhas.
+- Ordem e pulados em docs/rodizio.md.
+- Próxima preparação: domingo 03/01 às 00h01.
+
+
 - 26/12/2026: Bar do Ademir publicado (matéria 224, feed https://www.instagram.com/p/DhZr9k7FdNQ/ e Story). Situação "Conferido", não "Autorizado a repostar". Ninguém pulado. As fotos recentes do parceiro são artes com texto; usada a de fundo livre para as marcas. Imagens conferidas pelo Magnific (só importar e abrir, sem gerar nada) e arte ensaiada antes de publicar. Marcação e convite de colaborador: aplicados pelo código, não conferidos no Instagram.
 
 - 26/12/2026: modo semanal. Domingo 00:01 o Claude prepara 7 posts e põe na fila (06:55 de cada dia); o site publica e libera a matéria sozinho. Skill atualizada.
