@@ -76,7 +76,7 @@ Toda legenda termina levando a pessoa para o site (o código acrescenta sozinho;
 - Falhas: seguir a seção "Não pode falhar". Senha, login ou captcha: nunca contornar; avisar.
 
 ## Não pode falhar
-- Sem horário marcado (pedido do João em 26/12/2026): uma única tarefa roda de hora em hora a partir de 00:01 (America/Sao_Paulo) e publica na primeira execução depois da virada do dia. Se o dia já saiu, encerra em silêncio; se faltou algo, a próxima hora completa. Roda na nuvem, não depende do Mac ligado.
+- Uma única execução por dia, na virada (00:01, America/Sao_Paulo), para não gastar o plano do João (26/12/2026). Roda na nuvem, não depende do Mac. Terminar o serviço na própria execução; não criar checagens extras.
 - Problema com um parceiro (mídia, API, imagem): anotar e passar ao próximo da lista, até publicar um.
 - Falha passageira (rede, timeout, erro 5xx, workflow): tentar de novo até 3 vezes, com alguns minutos entre elas. Antes de repetir, conferir com `fila-saude.yml` e no `rodizio.md` se já saiu, para nunca duplicar.
 - Publicação incompleta (saiu feed e não saiu Story, ou o contrário): completar só o que falta, com o mesmo parceiro.
