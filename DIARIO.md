@@ -17,6 +17,8 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+- 26/12/2026: modo semanal. Domingo 00:01 o Claude prepara 7 posts e põe na fila (06:55 de cada dia); o site publica e libera a matéria sozinho. Skill atualizada.
+
 - 26/12/2026: para não gastar o plano, o post diário passou a rodar uma vez só, às 00:01 (substitui a checagem de hora em hora).
 
 - 26/12/2026: a pedido do João, posts diários sem horário fixo: a tarefa roda de hora em hora a partir de 00:01 e publica na virada do dia; a conferência das 17h47 foi desligada. Skill atualizada.

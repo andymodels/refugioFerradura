@@ -58,30 +58,28 @@ Toda legenda termina levando a pessoa para o site (o código acrescenta sozinho;
 📌 Salve este post e compartilhe com quem vai com você.
 
 ## Aprovação
-- Rotina diária agendada: publica sozinha, sem pedir aprovação (pedido do João em 24/12/2026).
+- Rotina semanal agendada: publica sozinha, sem pedir aprovação (pedido do João em 24/12/2026).
 - Pedido avulso no chat: mostrar texto e foto ao João e esperar o sim.
 
-## Rotina diária (1 parceiro por dia, na nuvem)
-1. Se `docs/rodizio.md` já tem "Publicado" com a data de hoje (fuso America/Sao_Paulo), encerrar sem fazer nada.
-2. Seguir a ordem de `docs/parceiros.md`, de cima para baixo, a partir de quem ainda não está no `rodizio.md`. No fim da lista, recomeçar. Só a lista: nenhum lugar de fora entra na rotina.
-3. Pular (e anotar o motivo) quem não postou nos últimos 30 dias, quem a API não lê, quem não é mais o lugar ou quem não tem mídia limpa. Passar ao próximo até achar um. Uma publicação por dia.
-4. Posts do parceiro: rodar `diagnostico-instagram-api.yml` (`handles`, até 5; `detalhe=1`). O JSON no log tem `facebook.businessDiscovery[].postsDetalhe[]` (tipo, quando, permalink, imagem, filhos, legenda).
-5. Matéria: `materia-com-midia.yml`, input `payload` (handle, capa, title, subtitle, metaDescription, sections com heading, paragraphHtml e posts "CODIGO" ou "CODIGO#N"). Capa sempre foto, nunca vídeo. O log traz as URLs no B2 e o id do rascunho.
-6. Olhar cada imagem escolhida abrindo a URL do B2 no navegador da nuvem. Sem conseguir ver, não publicar.
-7. Feed: `enfileirar-manual.yml` com `foto_origem` (URL `imagem` do CDN) ou `video_origem` (Reels), `post_id` da matéria, `legenda` já com o fecho, `sem_tags=true`, `formato=feed`, `minutos=0`.
-8. Story: mesmo workflow, `formato=story`, `legenda` = "Story @parceiro", sem `post_id`.
-9. Rodar `instagram-queue-reserva.yml` e conferir com `fila-saude.yml` (`ultimoPublicado`). O HTTP 503 de fila vazia é normal. Se o run der timeout, conferir antes de repetir, para não duplicar.
-10. Registrar em `docs/rodizio.md` e `DIARIO.md`, commit e push na `main`.
-11. Avisar o João em poucas linhas: parceiro, links, pulados e se a Situação não era "Autorizado a repostar".
-- Falhas: seguir a seção "Não pode falhar". Senha, login ou captcha: nunca contornar; avisar.
+## Rotina semanal (1 execução por semana, na nuvem)
+Pedido do João em 26/12/2026: gastar pouco do plano; a hora do post não importa. Domingo 00:01 o Claude prepara a semana; o site publica sozinho, sem Claude e sem o Mac.
+1. Rodar `fila-saude.yml` e conferir `rodizio.md`. Preparar só os dias sem post, de domingo a sábado, um parceiro por dia.
+2. Seguir a ordem de `docs/parceiros.md`, a partir de quem ainda não está no `rodizio.md`; no fim, recomeçar. Pular (e anotar) quem não postou nos últimos 30 dias, quem a API não lê, quem não é mais o lugar ou quem não tem mídia limpa.
+3. Posts do parceiro: `diagnostico-instagram-api.yml` (`handles`, até 5; `detalhe=1`).
+4. Matéria: `materia-com-midia.yml` (capa sempre foto). Fica em rascunho; a fila publica no dia.
+5. Olhar cada imagem pela URL do B2 no navegador da nuvem. Sem conseguir ver, não usar.
+6. Feed: `enfileirar-manual.yml` com `foto_origem` ou `video_origem`, `post_id`, `legenda` com o fecho, `sem_tags=true`, `formato=feed` e `minutos` = minutos até 06:55 (America/Sao_Paulo) do dia.
+7. Story: igual, `formato=story`, `legenda` "Story @parceiro", sem `post_id`, mesmo horário.
+8. Conferir a fila com `fila-saude.yml`, registrar em `rodizio.md` ("Agendado para DD/MM") e `DIARIO.md`, commit e push na `main`.
+9. Avisar o João: dias, parceiros, pulados, quem não tem "Autorizado a repostar" e falhas da semana anterior.
 
 ## Não pode falhar
-- Uma única execução por dia, na virada (00:01, America/Sao_Paulo), para não gastar o plano do João (26/12/2026). Roda na nuvem, não depende do Mac. Terminar o serviço na própria execução; não criar checagens extras.
-- Problema com um parceiro (mídia, API, imagem): anotar e passar ao próximo da lista, até publicar um.
-- Falha passageira (rede, timeout, erro 5xx, workflow): tentar de novo até 3 vezes, com alguns minutos entre elas. Antes de repetir, conferir com `fila-saude.yml` e no `rodizio.md` se já saiu, para nunca duplicar.
-- Publicação incompleta (saiu feed e não saiu Story, ou o contrário): completar só o que falta, com o mesmo parceiro.
-- Erro de token: rodar `refresh-instagram-token.yml` uma vez e tentar de novo. A renovação automática roda nos dias 1 e 15.
-- Não precisa da interação do João. Só avisar o que foi feito ou o que, depois das tentativas, não deu.
+- Problema com um parceiro: anotar e passar ao próximo.
+- Falha passageira: até 3 tentativas, conferindo a fila antes para não duplicar.
+- Erro de token: `refresh-instagram-token.yml` uma vez e tentar de novo.
+- Publicação que falhar fica com a reserva do GitHub (7h às 9h50); o que sobrar entra no aviso do domingo.
+- Senha, login ou captcha: nunca contornar; avisar.
+- Não criar checagens diárias com o Claude.
 
 ## Segurança
 Repositório público: nunca salvar telefones de parceiros, senhas ou chaves.
