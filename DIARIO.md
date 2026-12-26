@@ -12,10 +12,12 @@ Repositório: `andymodels/refugioFerradura`
 ## Onde paramos (estado atual)
 
 - **Diário criado em:** 30/11/2026. O histórico abaixo foi montado a partir dos commits do GitHub. A próxima IA que trabalhar aqui deve completar este bloco depois de ler o código.
-- **Última mudança:** 25/12/2026: Posts da Rota, Balaio Restaurante publicado (matéria 222, feed e Story).
-- **Em andamento / pendente:** rotina diária dos Posts da Rota; definir como ver as imagens na nuvem.
+- **Última mudança:** 26/12/2026: Posts da Rota, Bar do Ademir publicado (matéria 224, feed e Story).
+- **Em andamento / pendente:** rotina diária dos Posts da Rota.
 
 ## Registro (mais recente em cima)
+
+- 26/12/2026: Bar do Ademir publicado (matéria 224, feed https://www.instagram.com/p/DhZr9k7FdNQ/ e Story). Situação "Conferido", não "Autorizado a repostar". Ninguém pulado. As fotos recentes do parceiro são artes com texto; usada a de fundo livre para as marcas. Imagens conferidas pelo Magnific (só importar e abrir, sem gerar nada) e arte ensaiada antes de publicar. Marcação e convite de colaborador: aplicados pelo código, não conferidos no Instagram.
 
 - 26/12/2026: modo semanal. Domingo 00:01 o Claude prepara 7 posts e põe na fila (06:55 de cada dia); o site publica e libera a matéria sozinho. Skill atualizada.
 
