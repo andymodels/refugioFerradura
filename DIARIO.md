@@ -17,6 +17,8 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+- 26/12/2026: a pedido do João, posts diários sem horário fixo: a tarefa roda de hora em hora a partir de 00:01 e publica na virada do dia; a conferência das 17h47 foi desligada. Skill atualizada.
+
 - 25/12/2026: guia da Rota (matéria 223) recebeu mais fotos a pedido do João (capa panorâmica, Pedra do Elefante, cachoeiras). `scripts/materia-com-midia.py` ganhou o modo `somente_midia` (só guarda no B2).
 
 ### 25/12/2026 · Matéria extra: guia da Rota da Ferradura
