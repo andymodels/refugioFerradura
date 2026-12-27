@@ -1,6 +1,7 @@
 # Baixa a mídia do parceiro para o nosso B2 e cria a matéria como RASCUNHO.
 # Entrada (env PAYLOAD): o JSON do create-draft-post, com "handle", "capa" e, em cada
 # seção, "posts": lista de "CODIGO" ou "CODIGO#N" (N = item do carrossel).
+# Foto (JPEG) ou vídeo (MP4) do próprio João: link https://pikaso.cdnpk.net/... no lugar do código.
 import json, os, urllib.request, urllib.parse
 
 BASE = "https://refugioferradura.com.br/api/cron"
@@ -24,9 +25,27 @@ def posts_de(h):
         cache[h] = {x["permalink"].rstrip("/").split("/")[-1]: x for x in lista}
     return cache[h]
 
+def subir_direto(url):
+    """Baixa a mídia do João e envia ao B2 pelo link temporário do /upload-midia."""
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "curl/8.5.0"}), timeout=120) as r:
+        dados = r.read()
+    tipo = "image/jpeg" if dados[:3] == b"\xff\xd8\xff" else "video/mp4" if dados[4:8] == b"ftyp" else None
+    if not tipo:
+        raise ValueError("a mídia não é JPEG nem MP4")
+    up = chamar("/instagram-queue/upload-midia", {"contentType": tipo})
+    put = urllib.request.Request(up["uploadUrl"], data=dados, method="PUT", headers={
+        "Content-Type": tipo, "Cache-Control": "public, max-age=31536000, immutable"})
+    urllib.request.urlopen(put, timeout=280).close()
+    return up["url"]
+
 def arquivar(ref):
     """ref: CODIGO, CODIGO#N ou perfil:CODIGO#N. Devolve None se a mídia não puder ser baixada."""
     if ref in feitos:
+        return feitos[ref]
+    if ref.startswith("https://pikaso.cdnpk.net/"):
+        # Falha aqui para tudo: a matéria não pode sair sem a foto do João.
+        feitos[ref] = subir_direto(ref)
+        print("guardado", feitos[ref])
         return feitos[ref]
     h, _, resto = ref.rpartition(":")
     h = h or handle
