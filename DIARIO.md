@@ -12,10 +12,13 @@ Repositório: `andymodels/refugioFerradura`
 ## Onde paramos (estado atual)
 
 - **Diário criado em:** 30/11/2026. O histórico abaixo foi montado a partir dos commits do GitHub. A próxima IA que trabalhar aqui deve completar este bloco depois de ler o código.
-- **Última mudança:** 26/12/2026: Posts da Rota, Bar do Ademir publicado (matéria 224, feed e Story).
-- **Em andamento / pendente:** rotina diária dos Posts da Rota.
+- **Última mudança:** 27/12/2026: Posts da Rota, semana de 27/12 a 02/01 conferida na fila.
+- **Em andamento / pendente:** preparo semanal dos Posts da Rota (próximo: 03/01 às 00h01).
 
 ## Registro (mais recente em cima)
+
+### 27/12/2026 · Conferência semanal
+- fila-saude.yml: 7 dias cobertos (27/12 a 02/01), sem falhas recentes. Nada novo criado, para não duplicar.
 
 ### 26/12/2026 · Semana de 27/12 a 02/01 montada na fila
 - Matérias 225 a 231 em rascunho (cada uma vai ao ar junto com o post do feed), feed e Story agendados para 06h55. Fila conferida: 7 dias cobertos, sem falhas.
