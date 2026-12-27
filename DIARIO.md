@@ -17,6 +17,12 @@ Repositório: `andymodels/refugioFerradura`
 
 ## Registro (mais recente em cima)
 
+### 27/12/2026 · Matéria da Cachoeira do Barbudo (pedido do João)
+- Matéria 232 criada em RASCUNHO, com capa, 4 fotos e o vídeo narrado, todos do João (visita de 27/12). Falta publicar pelo painel.
+- Pendente: a matéria 161 (agosto) ainda diz entrada a R$ 5; o valor pago em 27/12 foi R$ 10. Atualizar no painel.
+- Pendente: confirmar com o Barbudo o uso da imagem dele no vídeo.
+- Ramo `midia-direta-materia`: `scripts/materia-com-midia.py` aceita foto e vídeo do próprio João por link. Ainda não está na `main`.
+
 ### 27/12/2026 · Conferência semanal
 - fila-saude.yml: 7 dias cobertos (27/12 a 02/01), sem falhas recentes. Nada novo criado, para não duplicar.
 
